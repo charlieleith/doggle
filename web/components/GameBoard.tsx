@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { breeds, type Breed } from "@/lib/breeds";
 import { dailyBreed, todayUTC } from "@/lib/daily";
 import { compareBreed } from "@/lib/compare";
+import { isStatTwin } from "@/lib/answers";
 import { loadGame, saveGame } from "@/lib/storage";
 import { SearchBar } from "./SearchBar";
 import { GuessRow } from "./GuessRow";
@@ -99,10 +100,14 @@ export function GameBoard() {
       {guesses.length > 0 ? (
         <div className="flex flex-col gap-2">
           {guesses
-            .map((g) => ({ g, c: compareBreed(g, answer) }))
+            .map((g) => ({
+              g,
+              c: compareBreed(g, answer),
+              twin: isStatTwin(g, answer),
+            }))
             .reverse()
-            .map(({ g, c }) => (
-              <GuessRow key={g.slug} guess={g} compare={c} />
+            .map(({ g, c, twin }) => (
+              <GuessRow key={g.slug} guess={g} compare={c} statTwin={twin} />
             ))}
         </div>
       ) : (

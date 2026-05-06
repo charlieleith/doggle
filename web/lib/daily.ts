@@ -1,4 +1,5 @@
-import { breeds, type Breed } from "./breeds";
+import type { Breed } from "./breeds";
+import { answerPool } from "./answers";
 
 function fnv1a(str: string): number {
   let h = 2166136261;
@@ -14,6 +15,6 @@ export function todayUTC(now: Date = new Date()): string {
 }
 
 export function dailyBreed(dateStr: string = todayUTC()): Breed {
-  const idx = fnv1a(dateStr) % breeds.length;
-  return breeds[idx];
+  const idx = fnv1a(dateStr) % answerPool.length;
+  return answerPool[idx];
 }

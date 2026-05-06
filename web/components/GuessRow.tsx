@@ -8,6 +8,7 @@ import { statLabel } from "@/lib/labels";
 type Props = {
   guess: Breed;
   compare: GuessCompare;
+  statTwin?: boolean;
 };
 
 function cellColor(status: "right" | "wrong"): string {
@@ -25,7 +26,7 @@ function ArrowGlyph({ arrow }: { arrow: "up" | "down" | null }) {
   );
 }
 
-export function GuessRow({ guess, compare }: Props) {
+export function GuessRow({ guess, compare, statTwin }: Props) {
   return (
     <div className="rounded-xl border border-stone-200 bg-white p-3 shadow-sm dark:border-stone-700 dark:bg-stone-900">
       <div className="mb-2 flex items-center gap-3">
@@ -49,11 +50,18 @@ export function GuessRow({ guess, compare }: Props) {
             {compare.category.value}
           </div>
         </div>
-        {compare.correct && (
+        {compare.correct ? (
           <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
             Correct!
           </span>
-        )}
+        ) : statTwin ? (
+          <span
+            className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
+            title="This breed has identical stats to the answer but is not it. Keep guessing!"
+          >
+            Stat twin
+          </span>
+        ) : null}
       </div>
       <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
         {STAT_KEYS.map((k: StatKey) => {
